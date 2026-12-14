@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/becy_runtime", "crates/becy_editor", "crates/becy-app"]
+
+[workspace.package]
+edition = "2024"
+version = "1.0.0"
+license = "MIT OR Apache-2.0"
+authors = ["Veikka Heiskanen"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+bevy = { version = "0.20.1", features = ["serialize", "mesh_picking", "scene", "reflect_documentation", "wav", "mp3", "flac", "vorbis", "area_light_luts"] }
+bevy_egui = "0.43.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+becy_runtime = { path = "crates/becy_runtime" }
+becy_editor = { path = "crates/becy_editor" }
+serde_json = "1"
+
+# Fast iteration: optimize dependencies, keep our crates debuggable.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+# Build profiles used by the editor's Build Settings (Debug = `dev`).
+# Development: optimized, with line tables and incremental builds (fast iteration on real performance).
+[profile.development]
+inherits = "release"
+debug = "line-tables-only"
+incremental = true
+codegen-units = 64
+
+# Shipping: maximum optimization, smallest binary, no symbols.
+[profile.shipping]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

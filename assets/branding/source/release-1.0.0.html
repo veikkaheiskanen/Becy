@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .stage { width: 1200px; height: 630px; }
+  .content { position: relative; z-index: 3; padding: 54px 0 0 64px; }
+  .top { display: flex; align-items: center; justify-content: space-between; width: 1072px; }
+  .logo { height: 58px; width: auto; }
+  .date { color: var(--muted); font-family: "Fira Mono", monospace; font-size: 14px; letter-spacing: 0.08em; }
+  .big { margin-top: 42px; display: flex; align-items: flex-end; gap: 0; }
+  .one { font-size: 208px; line-height: 0.78; font-weight: 700; letter-spacing: -0.07em; color: var(--text); }
+  .zero { font-size: 208px; line-height: 0.78; font-weight: 700; letter-spacing: -0.07em; color: var(--accent); }
+  .label { padding-bottom: 18px; padding-left: 30px; }
+  .label .v { font-family: "Fira Mono", monospace; color: var(--muted); font-size: 15px; letter-spacing: 0.12em; }
+  .label .t { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .sub { margin-top: 22px; font-size: 24px; line-height: 1.4; color: #c8cbd2; width: 560px; }
+  .list { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; width: 600px; }
+  .item { border: 1px solid var(--line); border-radius: 999px; color: #d5d7dd; font-size: 15px; padding: 7px 13px; background: rgba(30,32,38,0.75); }
+  .shot {
+    position: absolute;
+    z-index: 1;
+    right: -172px;
+    bottom: 34px;
+    width: 780px;
+    transform: rotate(-2deg);
+    opacity: 0.92;
+  }
+  .fade { position: absolute; z-index: 2; inset: 0; background: linear-gradient(90deg, var(--bg) 40%, rgba(15,17,22,0.96) 52%, rgba(15,17,22,0.34) 78%, rgba(15,17,22,0.1) 100%); }
+  .edge { position: absolute; z-index: 4; left: 0; bottom: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent-deep) 55%, transparent); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="shot-frame shot"><img src="../screenshots/editor-starter.png" alt="Becy editor"></div>
+  <div class="fade"></div>
+  <div class="content">
+    <div class="top">
+      <img class="logo" src="../../../docs/brand/becy-logo-dark.svg" alt="Becy">
+      <div class="date">STABLE RELEASE</div>
+    </div>
+    <div class="big">
+      <div class="one">1</div><div class="zero">.</div><div class="one">0</div>
+      <div class="label"><div class="v">BECY V1.0.0</div><div class="t">A complete editor for Bevy.</div></div>
+    </div>
+    <div class="sub">Edit scenes, play and debug, manage assets, write Rust, and package the game — with the Starter project included.</div>
+    <div class="list">
+      <span class="item">macOS</span><span class="item">Windows</span><span class="item">Linux</span><span class="item">Documentation</span><span class="item">MIT / Apache-2.0</span>
+    </div>
+  </div>
+  <div class="edge"></div>
+</div>
+</body>
+</html>

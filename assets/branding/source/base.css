@@ -1,0 +1,116 @@
+/* Becy brand sheet: graphite and amber, matching crates/becy_editor/src/theme.rs.
+   Rendered with headless Chrome by scripts/generate-branding.sh. */
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../../../crates/becy_editor/assets/fonts/FiraSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../../../crates/becy_editor/assets/fonts/FiraSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Fira Mono";
+  src: url("../../../crates/becy_editor/assets/fonts/FiraMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+:root {
+  --bg: #0f1116;
+  --surface: #1e2026;
+  --surface-2: #242730;
+  --line: #30333d;
+  --text: #f4f5f7;
+  --muted: #9a9da6;
+  --accent: #faa050;
+  --accent-deep: #c87a34;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Fira Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 82% -18%, rgba(250, 160, 80, 0.13), transparent 62%),
+    radial-gradient(700px 420px at -8% 108%, rgba(250, 160, 80, 0.07), transparent 60%),
+    var(--bg);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(244, 245, 247, 0.10) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  opacity: 0.24;
+  pointer-events: none;
+}
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+}
+.logo { display: block; }
+.mark { display: block; }
+.amber { color: var(--accent); }
+.mono { font-family: "Fira Mono", ui-monospace, monospace; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(250, 160, 80, 0.55);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: "Fira Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  padding: 7px 14px;
+  background: rgba(250, 160, 80, 0.08);
+}
+.pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.kicker {
+  color: var(--muted);
+  font-family: "Fira Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.shot-frame {
+  border: 1px solid rgba(250, 160, 80, 0.34);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(250, 160, 80, 0.04);
+}
+.shot-frame img { display: block; width: 100%; height: auto; }
+.footer {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 17px;
+}
+.footer .mono { font-size: 15px; color: #b9bcc4; }

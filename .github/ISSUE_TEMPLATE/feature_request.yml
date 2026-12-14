@@ -1,0 +1,70 @@
+name: Feature request
+description: Propose a change to the editor, runtime, or documentation.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Becy is an editor for Bevy game projects. Describe the problem before
+        the solution. Features that make existing systems more dependable come
+        first; experimental systems need a clear use in a real project.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Editor core (hierarchy, inspector, tools, undo)
+        - Scenes and prefabs
+        - Assets and import
+        - Rendering, materials, lighting, shaders
+        - Physics
+        - Animation
+        - UI
+        - Audio
+        - Particles
+        - Navigation and AI
+        - Debugging, console, profiling
+        - Project settings and build
+        - MCP and AI integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and why does it matter for a real project?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the workflow you want. Name the Unity, Unreal, or Godot behaviour it should match, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+      description: Workarounds, other tools, or a different design.
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and risks
+      description: Does this change saved scenes or project files? Does it affect the runtime, the editor, or both? Does it need a new dependency?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the existing issues and discussions.
+          required: true
+        - label: I checked the README's known limitations and roadmap.
+          required: true

@@ -1,0 +1,169 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, without the v prefix (for example 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+      publish:
+        description: "Create the GitHub release after the release environment approves it"
+        required: true
+        default: false
+        type: boolean
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  validate:
+    name: Validate version
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cargo version matches the requested version
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Version '$VERSION' is not a semantic version."
+            exit 1
+          fi
+          manifest_version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+          if [ "$manifest_version" != "$VERSION" ]; then
+            echo "Cargo.toml has version '$manifest_version', but the release requests '$VERSION'."
+            exit 1
+          fi
+          if [ ! -f "docs/releases/v$VERSION.md" ]; then
+            echo "Missing release notes: docs/releases/v$VERSION.md"
+            exit 1
+          fi
+          echo "Version $VERSION is consistent."
+
+  package:
+    name: Package (${{ matrix.platform }})
+    needs: validate
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            platform: macos-arm64
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            platform: macos-x64
+            target: x86_64-apple-darwin
+          - os: ubuntu-24.04
+            platform: linux-x64
+            target: x86_64-unknown-linux-gnu
+          - os: windows-2025
+            platform: windows-x64
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libudev-dev pkg-config libxkbcommon-dev \
+            libwayland-dev libx11-dev libxrandr-dev libxi-dev libxcursor-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-${{ matrix.platform }}
+      - name: Build and package
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          bash scripts/package-release.sh --version "$VERSION" --target "$TARGET" --out dist
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  assemble:
+    name: Checksums and verification
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - name: Generate checksums
+        shell: bash
+        run: bash scripts/generate-checksums.sh dist
+      - name: Verify release files
+        shell: bash
+        run: bash scripts/verify-release.sh dist
+      - name: List release files
+        shell: bash
+        run: ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: becy-v${{ inputs.version }}-release
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: assemble
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: becy-v${{ inputs.version }}-release
+          path: dist
+      - name: Verify notes and files
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          test -f "docs/releases/v$VERSION.md"
+          test -s dist/SHA256SUMS
+          find dist -maxdepth 1 -type f -print | sort
+      - name: Create release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          mapfile -t assets < <(find dist -maxdepth 1 -type f -print | sort)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No release files in dist/"
+            exit 1
+          fi
+          gh release create "v$VERSION" "${assets[@]}" \
+            --title "Becy v$VERSION" \
+            --notes-file "docs/releases/v$VERSION.md" \
+            --target "$GITHUB_SHA"

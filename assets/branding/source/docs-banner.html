@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .stage { width: 1600px; height: 360px; padding: 64px 80px; display: flex; align-items: center; justify-content: space-between; }
+  .left { position: relative; z-index: 2; }
+  .logo { height: 72px; width: auto; }
+  .sub { margin-top: 18px; font-size: 26px; color: #cfd2d9; letter-spacing: -0.01em; }
+  .right { position: relative; z-index: 2; text-align: right; }
+  .right .kicker { margin-bottom: 10px; }
+  .right .v { font-family: "Fira Mono", monospace; color: var(--accent); font-size: 20px; }
+  .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--accent), transparent 70%); }
+  .grid-lines { position: absolute; right: 0; top: 0; bottom: 0; width: 520px; background: repeating-linear-gradient(90deg, transparent 0 44px, rgba(250,160,80,0.11) 44px 45px); opacity: .5; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid-lines"></div>
+  <div class="left">
+    <img class="logo" src="../../../docs/brand/becy-logo-dark.svg" alt="Becy">
+    <div class="sub">Documentation for the visual game editor built on Bevy.</div>
+  </div>
+  <div class="right">
+    <div class="kicker">Becy docs</div>
+    <div class="v">v1.0.0</div>
+  </div>
+  <div class="stripe"></div>
+</div>
+</body>
+</html>

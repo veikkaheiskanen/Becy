@@ -1,0 +1,35 @@
+[package]
+name = "becy_editor"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+# `trace`: per-system spans for the profiler (editor only; games build without it).
+bevy = { workspace = true, features = ["trace"] }
+bevy_egui = { workspace = true }
+becy_runtime = { workspace = true }
+uuid = { workspace = true }
+tracing = "0.1"
+notify = "8"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "hdr", "tga", "bmp", "webp"] }
+gltf = { version = "1.4", default-features = false, features = ["utils", "names", "KHR_materials_emissive_strength"] }
+hound = "3.5"
+walkdir = "2.5"
+crossbeam-channel = "0.5"
+serde = { workspace = true }
+ron = { workspace = true }
+serde_json = { workspace = true }
+# Icon font (Phosphor, MIT): every editor icon comes from here.
+egui-phosphor = { version = "0.14", default-features = false, features = ["regular", "fill"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The macOS menu bar (Tauri's menu crate; no GTK on macOS).
+muda = { version = "0.21", default-features = false }
+objc2 = "0.6"
+
+
+[features]
+# Built by `dx serve --hot-patch` (see toolchain.rs).
+hotpatch = []

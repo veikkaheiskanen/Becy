@@ -1,0 +1,55 @@
+# Build output and local editor state
+/target
+/dist
+/Library
+/artifacts
+/release
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# OS and editor junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+.idea/
+.vscode/
+!.vscode/extensions.json
+.claude/settings.local.json
+.claude/worktrees/
+.freebuff/
+.history/
+*.iml
+
+# Logs, dumps, and temporary files
+*.log
+*.tmp
+*.bak
+*.profraw
+*.profdata
+perf.data
+perf.data.*
+crash-*.dmp
+
+# Local packaging output (checksums are written into dist/ by the release job)
+/Becy-*.zip
+/Becy-*.tar.gz
+/Becy-*.app
+/Becy.app
+*.notarize.zip

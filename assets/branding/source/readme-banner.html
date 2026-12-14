@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .stage { width: 1600px; height: 420px; padding: 58px 0 0 88px; }
+  .left { position: relative; z-index: 4; width: 640px; }
+  .logo { height: 92px; width: auto; }
+  .sub { margin-top: 26px; font-size: 32px; line-height: 1.22; color: #dfe1e6; letter-spacing: -0.01em; }
+  .sub b { color: var(--accent); font-weight: 700; }
+  .meta { margin-top: 26px; display: flex; align-items: center; gap: 18px; }
+  .meta .text { color: var(--muted); font-size: 17px; letter-spacing: 0.02em; }
+  .meta .sep { width: 4px; height: 4px; border-radius: 50%; background: #565a66; }
+  .shot {
+    position: absolute;
+    z-index: 0;
+    right: -126px;
+    top: 64px;
+    width: 880px;
+    transform: rotate(-1.2deg);
+  }
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  .fade {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 830px;
+    background: linear-gradient(90deg, var(--bg) 58%, rgba(15,17,22,0.92) 76%, rgba(15,17,22,0) 100%);
+  }
+  .edge {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep) 42%, rgba(200,122,52,0) 92%);
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="shot-frame shot"><img src="../screenshots/editor-starter.png" alt="The Becy editor with the Starter project open"></div>
+  <div class="fade"></div>
+  <div class="left">
+    <img class="logo" src="../../../docs/brand/becy-logo-dark.svg" alt="Becy">
+    <div class="sub">The visual game editor<br><b>built on Bevy.</b></div>
+    <div class="meta">
+      <span class="pill"><span class="dot"></span>v1.0.0</span>
+      <span class="text">Rust · Bevy 0.20 · MCP</span>
+    </div>
+  </div>
+  <div class="edge"></div>
+</div>
+</body>
+</html>

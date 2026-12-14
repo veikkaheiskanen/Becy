@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .stage { width: 1600px; height: 900px; padding: 54px 64px 0 64px; }
+  .top { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; }
+  .top h1 { margin: 10px 0 0; font-size: 46px; letter-spacing: -0.03em; }
+  .top .note { color: var(--muted); font-size: 16px; }
+  .layout { position: relative; z-index: 2; margin-top: 30px; display: grid; grid-template-columns: 980px 1fr; gap: 32px; align-items: start; }
+  .shot-frame { border-radius: 10px; }
+  .shot-frame img { width: 100%; }
+  .caption { margin-top: 12px; color: #8f929c; font-size: 14px; }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; background: rgba(30,32,38,0.72); padding: 17px 18px; }
+  .step .n { font-family: "Fira Mono", monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; }
+  .step h3 { margin: 6px 0 4px; font-size: 20px; }
+  .step p { margin: 0; color: #b6b9c2; font-size: 15px; line-height: 1.45; }
+  .tagline { position: absolute; left: 64px; right: 64px; bottom: 30px; display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; z-index: 2; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div><div class="kicker">One project, one loop</div><h1>Edit, play, debug, ship.</h1></div>
+    <div class="note">Actual Becy editor, 1600 × 960</div>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="shot-frame"><img src="../screenshots/editor-starter.png" alt="Becy editor with the Starter scene, hierarchy and inspector"></div>
+      <div class="caption">The Starter project: a real scene, open in Becy.</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01 / EDIT</div><h3>Scene and inspector</h3><p>Select in the hierarchy, edit reflected components, drag assets in, undo every change.</p></div>
+      <div class="step"><div class="n">02 / PLAY</div><h3>Play, pause, step</h3><p>Run the real game in an isolated runtime. Stop restores the edited scene exactly.</p></div>
+      <div class="step"><div class="n">03 / DEBUG</div><h3>Console, profiler, debugger</h3><p>Read logs, system timings and live entities without leaving the editor.</p></div>
+      <div class="step"><div class="n">04 / BUILD</div><h3>Build Settings</h3><p>Compile and package the player for the host or a configured target.</p></div>
+    </div>
+  </div>
+  <div class="tagline"><span>Becy v1.0.0</span><span class="mono">RUST · BEVY 0.20 · MCP</span></div>
+</div>
+</body>
+</html>

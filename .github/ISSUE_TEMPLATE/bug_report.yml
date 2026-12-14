@@ -1,0 +1,96 @@
+name: Bug report
+description: Something in Becy does not work as documented.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Use this form for a defect in a release or in
+        the default branch. For a security problem, do not open an issue: use
+        the repository's Security tab instead. For an idea, use Discussions or
+        the feature request form.
+  - type: input
+    id: version
+    attributes:
+      label: Becy version
+      description: The release version, or the commit hash for a source build.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and graphics driver
+      description: For example "Apple M2, macOS 26.1" or "NVIDIA RTX 4070, driver 566.36".
+      placeholder: Apple M2, macOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest sequence that shows the problem. Name the project or scene if it is public.
+      placeholder: |
+        1. Open the editor on the Starter project.
+        2. Select a car.
+        3. Press Play.
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and error text
+      description: Paste the relevant Console text or terminal output. Remove private paths and tokens.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Drag images here. Show the real editor, not a mock-up.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the existing issues and did not find this problem.
+          required: true
+        - label: I can reproduce it on the latest release or the current default branch.
+          required: true
+        - label: This is not a security problem.
+          required: true

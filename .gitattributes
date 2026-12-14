@@ -1,0 +1,56 @@
+# Normalize text to LF on every platform. Windows batch files keep CRLF.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source and data
+*.rs text diff=rust
+*.toml text
+*.yml text
+*.yaml text
+*.md text
+*.json text
+*.ron text
+*.scn.ron text linguist-language=Ron
+*.becy text linguist-language=Ron
+*.wesl text linguist-language=WGSL
+*.wgsl text linguist-language=WGSL
+*.sh text eol=lf
+*.command text eol=lf
+
+# Binary assets: never convert line endings or diff as text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.tga binary
+*.bmp binary
+*.hdr binary
+*.ico binary
+*.icns binary
+*.glb binary
+*.blend binary
+*.stl binary
+*.obj binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.flac binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# Generated or third-party content does not drive language statistics
+assets/models/** linguist-vendored
+assets/audio/** linguist-vendored
+assets/voice/** linguist-vendored
+assets/map/map.json linguist-vendored
+docs/** linguist-documentation

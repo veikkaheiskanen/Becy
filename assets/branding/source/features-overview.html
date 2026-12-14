@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .stage { width: 1600px; height: 900px; padding: 64px 72px 0 72px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; position: relative; z-index: 2; }
+  .head h1 { margin: 12px 0 0; font-size: 58px; line-height: 1.02; letter-spacing: -0.035em; }
+  .head .right { color: var(--muted); font-size: 18px; text-align: right; line-height: 1.5; }
+  .head .right .mono { color: var(--accent); font-size: 14px; letter-spacing: 0.1em; }
+  .grid { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; position: relative; z-index: 2; }
+  .card {
+    min-height: 212px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(36,39,48,0.9), rgba(24,26,32,0.92));
+    padding: 24px 24px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, rgba(250,160,80,0.13), transparent 70%); }
+  .num { font-family: "Fira Mono", monospace; font-size: 14px; color: var(--accent); letter-spacing: 0.12em; }
+  .card h2 { margin: 18px 0 8px; font-size: 25px; letter-spacing: -0.015em; }
+  .card p { margin: 0; color: #b6b9c2; font-size: 17px; line-height: 1.48; }
+  .card .line { position: absolute; left: 24px; bottom: 20px; width: 34px; height: 2px; background: var(--accent); opacity: 0.7; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 40px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 16px; z-index: 2; }
+  .foot .mono { color: #c8cad1; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="head">
+    <div>
+      <div class="kicker">Becy v1.0.0</div>
+      <h1>Everything around the game.</h1>
+    </div>
+    <div class="right"><span class="mono">BEVY 0.20 / RUST 2024</span><br>Native desktop editor<br>for macOS, Windows and Linux.</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="num">01 / AUTHOR</div><h2>Scene editing</h2><p>Hierarchy, multi-scene editing, transform tools, snapping and gizmos. Objects stay Bevy entities.</p><div class="line"></div></div>
+    <div class="card"><div class="num">02 / INSPECT</div><h2>Reflection inspector</h2><p>Every reflected component is editable, with custom inspectors, prefabs and overrides.</p><div class="line"></div></div>
+    <div class="card"><div class="num">03 / RUN</div><h2>Play and debug</h2><p>Play, simulate, pause and step. Inspect entities, systems, logs and frame timings while the game runs.</p><div class="line"></div></div>
+    <div class="card"><div class="num">04 / CODE</div><h2>Rust workflow</h2><p>Gameplay is plain Rust. Cargo check, build and test, diagnostics and rebuild-and-restart live in the editor.</p><div class="line"></div></div>
+    <div class="card"><div class="num">05 / AUTOMATE</div><h2>MCP and AI</h2><p>AI clients inspect and edit the project through the same undoable commands a person uses.</p><div class="line"></div></div>
+    <div class="card"><div class="num">06 / SHIP</div><h2>Build and package</h2><p>Four build profiles, native targets, macOS bundles and signing, driven from Build Settings.</p><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>A real editor, a real scene, a real Play mode. Built for Bevy projects of any size.</span><span class="mono">Becy v1.0.0</span></div>
+</div>
+</body>
+</html>

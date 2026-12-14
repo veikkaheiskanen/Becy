@@ -1,0 +1,71 @@
+name: Docs
+
+on:
+  push:
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "scripts/check-docs.sh"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "scripts/check-docs.sh"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Documentation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links
+        run: bash scripts/check-docs.sh
+      - name: Check the documentation index
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          index = pathlib.Path("docs/README.md")
+          if not index.is_file():
+              print("docs/README.md is missing")
+              sys.exit(1)
+
+          text = index.read_text(encoding="utf-8")
+          links = re.findall(r"\]\(([^)\s]+)\)", text)
+          missing = []
+          checked = 0
+          for link in links:
+              if link.startswith(("http://", "https://", "#", "mailto:")):
+                  continue
+              target = link.split("#", 1)[0]
+              if not target:
+                  continue
+              checked += 1
+              path = (index.parent / target).resolve()
+              if not path.exists():
+                  missing.append(link)
+
+          print(f"Checked {checked} local links in docs/README.md")
+          if missing:
+              print("Missing:")
+              for link in missing:
+                  print(f"  {link}")
+              sys.exit(1)
+          PY

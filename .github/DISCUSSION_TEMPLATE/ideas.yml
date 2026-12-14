@@ -1,0 +1,29 @@
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use Discussions for open-ended ideas, workflow questions, and show-and-tell.
+        If the idea becomes a concrete proposal, open a feature request issue.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like Becy to do?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: How would this fit into the way you edit, test, and build a game?
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+      description: What do you do today instead?
+    validations:
+      required: false
