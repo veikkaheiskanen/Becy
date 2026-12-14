@@ -13,7 +13,7 @@
 //!                         tools / resources ──▶ editor commands (history: undo, dirty, prefabs…)
 //! ```
 //!
-//! Design rules (see `docs/mcp.md`):
+//! Design rules:
 //! * Every scene mutation is an editor command recorded in [`history`]:
 //!   undoable, marks the scene dirty, respects prefab overrides and locked
 //!   scenes, and is visible in the hierarchy/viewport immediately.

@@ -195,7 +195,7 @@ The README lists the current known limitations and the roadmap.
 
 ## Is there a roadmap?
 
-Yes. The repository README and `docs/ARCHITECTURE.md` describe the direction. Milestone documents in `docs/` record what each area actually implements, including what is still open.
+Yes. The roadmap in the repository README lists the planned work. The source code and its tests record what each area implements today, including what is still open.
 
 ## Where can I get help?
 

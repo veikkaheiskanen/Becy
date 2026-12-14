@@ -1,6 +1,6 @@
 //! Asset database, import pipeline, file operations and previews.
 //!
-//! See `docs/milestone-b.md` for the architecture.
+//! The submodules follow the pipeline: discovery, import, database, then preview.
 
 pub mod animation;
 pub mod db;

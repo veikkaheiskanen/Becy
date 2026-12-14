@@ -61,7 +61,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ## Get the source
 
 ```sh
-git clone <repository-url> Becy
+git clone https://github.com/veikkaheiskanen/Becy.git Becy
 cd Becy
 ```
 

@@ -1,7 +1,7 @@
 //! The interaction kit: native egui versions of patterns from the web's
 //! component libraries. Becy has no DOM, so these are ports of the *behaviour*
 //! (timing, stacking, dismissal, keyboard handling), drawn with the tokens in
-//! [`crate::design`]. docs/milestone-v.md maps each one to its source.
+//! [`crate::design`].
 //!
 //! Every effect stops when nothing is happening (see [`crate::power`]) and
 //! holds still with Reduce motion.

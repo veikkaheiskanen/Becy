@@ -128,7 +128,7 @@ platform libraries listed in
 Vulkan or DirectX 12 support is required to run the editor.
 
 ```sh
-git clone <repository-url> Becy
+git clone https://github.com/veikkaheiskanen/Becy.git Becy
 cd Becy
 cargo run -p becy-app             # open the generic editor
 cargo test --workspace            # headless tests
@@ -214,9 +214,6 @@ Open **Settings > MCP / AI Integration** in the editor and follow
 - [MCP and AI integration](docs/mcp-and-ai-integration.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [FAQ](docs/faq.md)
-
-The milestone notes in `docs/milestone-*.md` record what each area implements
-and what it leaves open. They are engineering notes, not user guides.
 
 ## Known limitations
 

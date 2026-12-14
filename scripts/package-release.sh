@@ -118,8 +118,6 @@ cp -R docs/. "$STAGE/docs/"
 # The README and getting-started guide show the real editor screenshots.
 mkdir -p "$STAGE/assets"
 cp -R assets/branding "$STAGE/assets/branding"
-# Engineering notes are not part of the editor release.
-rm -f "$STAGE/docs"/milestone-*.md "$STAGE/docs"/PRODUCT.md "$STAGE/docs"/ARCHITECTURE.md "$STAGE/docs"/foundation.md "$STAGE/docs"/runtime-host.md "$STAGE/docs"/mcp.md
 awk '/^## Engineering notes$/{skip=1} /^## Contribute$/{skip=0} !skip' "$STAGE/docs/README.md" > "$STAGE/docs/README.md.tmp"
 mv "$STAGE/docs/README.md.tmp" "$STAGE/docs/README.md"
 find "$STAGE" -name '.DS_Store' -delete 2>/dev/null || true

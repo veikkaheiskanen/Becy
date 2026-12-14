@@ -49,8 +49,4 @@
 *.woff2 binary
 
 # Generated or third-party content does not drive language statistics
-assets/models/** linguist-vendored
-assets/audio/** linguist-vendored
-assets/voice/** linguist-vendored
-assets/map/map.json linguist-vendored
 docs/** linguist-documentation
