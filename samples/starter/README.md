@@ -6,5 +6,6 @@ camera and a cube. It has no game code and no third-party assets.
 - Scene: `assets/scenes/starter.scn.ron`
 - Settings: `assets/project.ron`
 
-Open this folder in Becy. The first launch copies the project to a writable
-folder under your Documents folder.
+Open this folder in Becy. Edit the scene, press Play, and save with `Cmd+S`
+(macOS) or `Ctrl+S` (Windows and Linux). Use **File > New Scene** to start
+something else.

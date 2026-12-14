@@ -48,5 +48,5 @@
 *.woff binary
 *.woff2 binary
 
-# Generated or third-party content does not drive language statistics
+# Documentation does not drive language statistics
 docs/** linguist-documentation

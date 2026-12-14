@@ -118,8 +118,6 @@ cp -R docs/. "$STAGE/docs/"
 # The README and getting-started guide show the real editor screenshots.
 mkdir -p "$STAGE/assets"
 cp -R assets/branding "$STAGE/assets/branding"
-awk '/^## Engineering notes$/{skip=1} /^## Contribute$/{skip=0} !skip' "$STAGE/docs/README.md" > "$STAGE/docs/README.md.tmp"
-mv "$STAGE/docs/README.md.tmp" "$STAGE/docs/README.md"
 find "$STAGE" -name '.DS_Store' -delete 2>/dev/null || true
 
 cat > "$STAGE/BUILD-INFO.txt" <<EOF
@@ -167,18 +165,7 @@ if [ "$OS" = "macos" ]; then
   # The project stays beside the app: it is writable and the app stays signable.
   mkdir -p "$STAGE/Samples/Starter"
   cp -R samples/starter/assets "$STAGE/Samples/Starter/assets"
-  cat > "$STAGE/Samples/Starter/README.md" <<'SAMPLE_EOF'
-# Starter project
-
-A neutral Becy project: a ground plane, a sun, a camera and a cube. It has no
-game code and no third-party assets.
-
-- Scene: `assets/scenes/starter.scn.ron`
-- Settings: `assets/project.ron`
-
-Open **Becy.app** and it opens this project. Edit the scene, press Play, and
-save with Cmd+S. Use **File > New Scene** to start something else.
-SAMPLE_EOF
+  cp samples/starter/README.md "$STAGE/Samples/Starter/README.md"
   sed "s/__VERSION__/$VERSION/g" scripts/macos/editor-Info.plist > "$STAGE/Becy.app/Contents/Info.plist"
 
   if command -v plutil >/dev/null; then
@@ -195,18 +182,7 @@ else
   chmod +x "$STAGE/becy$EXE"
   mkdir -p "$STAGE/Samples/Starter"
   cp -R samples/starter/assets "$STAGE/Samples/Starter/assets"
-  cat > "$STAGE/Samples/Starter/README.md" <<'SAMPLE_EOF'
-# Starter project
-
-A neutral Becy project: a ground plane, a sun, a camera and a cube. It has no
-game code and no third-party assets.
-
-- Scene: `assets/scenes/starter.scn.ron`
-- Settings: `assets/project.ron`
-
-Open the editor and it opens this project. Edit the scene, press Play, and
-save with Ctrl+S. Use **File > New Scene** to start something else.
-SAMPLE_EOF
+  cp samples/starter/README.md "$STAGE/Samples/Starter/README.md"
   if [ "$OS" = "windows" ]; then
     cat > "$STAGE/Becy.cmd" <<'EOF'
 @echo off
