@@ -1,0 +1,125 @@
+(
+    project: (
+        name: "Starter",
+        version: "1.0.0",
+        company: "",
+        startup_scene: "scenes/starter.scn.ron",
+        game_crate: "",
+        editor_package: "becy-app",
+        player_package: "",
+    ),
+    rendering: (
+        resolution: (1280, 720),
+        window_mode: Windowed,
+        vsync: true,
+        resizable: true,
+        msaa: X4,
+    ),
+    input: (
+        actions: [
+            (
+                name: "Move",
+                kind: Axis2D,
+                bindings: [
+                    Keys2D(
+                        up: KeyW,
+                        down: KeyS,
+                        left: KeyA,
+                        right: KeyD,
+                    ),
+                    Keys2D(
+                        up: ArrowUp,
+                        down: ArrowDown,
+                        left: ArrowLeft,
+                        right: ArrowRight,
+                    ),
+                    Stick(Left),
+                ],
+                dead_zone: 0.15,
+            ),
+            (
+                name: "Look",
+                kind: Axis2D,
+                bindings: [
+                    MouseMotion,
+                    Stick(Right),
+                ],
+                dead_zone: 0.15,
+            ),
+            (
+                name: "Jump",
+                kind: Button,
+                bindings: [
+                    Key(Space),
+                    GamepadButton(South),
+                ],
+                dead_zone: 0.15,
+            ),
+            (
+                name: "Fire",
+                kind: Button,
+                bindings: [
+                    Mouse(Left),
+                    GamepadButton(RightTrigger2),
+                    Touch,
+                ],
+                dead_zone: 0.15,
+            ),
+            (
+                name: "Interact",
+                kind: Button,
+                bindings: [
+                    Key(KeyE),
+                    GamepadButton(West),
+                ],
+                dead_zone: 0.15,
+            ),
+            (
+                name: "Pause",
+                kind: Button,
+                bindings: [
+                    Key(Escape),
+                    GamepadButton(Start),
+                ],
+                dead_zone: 0.15,
+            ),
+        ],
+    ),
+    audio: (
+        master_volume: 1.0,
+        project_mixer: false,
+        mixer: None,
+    ),
+    physics: (
+        fixed_timestep_hz: 64.0,
+        layer_names: [
+            "Default",
+            "Player",
+            "Enemy",
+            "Projectile",
+            "Pickup",
+            "Environment",
+        ],
+        layer_matrix: [],
+        mode_2d: false,
+    ),
+    gameplay: (
+        values: [],
+    ),
+    build: (
+        profile: Development,
+        target: Host,
+        output_dir: "dist",
+        strip_editor_files: true,
+        macos_app_bundle: true,
+        sign: false,
+        sign_identity: "-",
+        notary_profile: "",
+        archive: false,
+    ),
+    plugins: (
+        editor_extensions: true,
+        disabled: [],
+        game_log_level: "info",
+    ),
+)
